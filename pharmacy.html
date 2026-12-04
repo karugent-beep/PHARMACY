@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boneka Pharmacy — Kigali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== CORE VARIABLES ===== */
+    :root{
+      --ink:#122620;
+      --forest:#1B4332;
+      --forest-dark:#0F2E23;
+      --paper:#FAF9F4;
+      --paper-dim:#F1EFE6;
+      --cross:#B3241C;
+      --gold:#C79A3A;
+      --line:#DAD5C4;
+      --whatsapp:#25D366;
+      --whatsapp-dark:#128C4E;
+      --radius:4px;
+      --cart-badge:#B3241C;
+      --sidebar-width:340px;
+      --primary-blue:#1a3a5c;
+      --primary-gold:#c9a84c;
+      --bg-cream:#f8f4ee;
+      --bg-white:#ffffff;
+      --text-dark:#1a2a3a;
+    }
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0;
+      background:var(--bg-cream);
+      color:var(--text-dark);
+      font-family:'IBM Plex Sans',sans-serif;
+      line-height:1.55;
+      -webkit-font-smoothing:antialiased;
+    }
+    h1,h2,h3{
+      font-family:'Fraunces',serif;
+      font-weight:600;
+      color:var(--primary-blue);
+      margin:0 0 .4em 0;
+      letter-spacing:-0.01em;
+    }
+    a{color:inherit;}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+    /* ===== MAIN LAYOUT WITH SIDEBAR ===== */
+    .app-layout{
+      display:flex;
+      gap:0;
+      min-height:100vh;
+    }
+    .main-content{
+      flex:1;
+      min-width:0;
+      padding-right:20px;
+    }
+    .cart-sidebar{
+      width:var(--sidebar-width);
+      background:var(--bg-white);
+      border-left:1px solid var(--line);
+      padding:20px 16px;
+      position:sticky;
+      top:0;
+      height:100vh;
+      overflow-y:auto;
+      flex-shrink:0;
+      display:flex;
+      flex-direction:column;
+      box-shadow:-4px 0 20px rgba(0,0,0,.05);
+    }
+
+    @media (max-width:900px){
+      .app-layout{flex-direction:column;}
+      .cart-sidebar{
+        width:100%;
+        height:auto;
+        max-height:400px;
+        position:relative;
+        border-left:none;
+        border-top:2px solid var(--line);
+        padding:16px;
+      }
+      .main-content{padding-right:0;}
+    }
+
+    /* ===== HEADER & BRANDING ===== */
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(255,255,255,.95);
+      backdrop-filter:blur(6px);
+      border-bottom:2px solid var(--primary-gold);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 20px;
+      max-width:1080px;
+      margin:0 auto;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-family:'Fraunces',serif;
+      font-weight:700;
+      font-size:1.3rem;
+      color:var(--primary-blue);
+      text-transform:uppercase;
+      letter-spacing:.02em;
+    }
+    .brand svg{width:36px;height:36px;}
+    .brand .ellio{color:var(--primary-gold);}
+    .brand .pharma{color:var(--primary-blue);}
+
+    nav.links{display:flex;gap:20px;font-size:.85rem;font-weight:500;}
+    nav.links a{text-decoration:none;color:var(--text-dark);opacity:.8;}
+    nav.links a:hover{opacity:1;color:var(--primary-blue);}
+    .menu-toggle{display:none;background:none;border:none;font-size:1.2rem;cursor:pointer;}
+
+    /* ===== HERO WITH BANNER IMAGE ===== */
+    .hero{
+      padding:0;
+      position:relative;
+      background:var(--primary-blue);
+    }
+    .hero-banner{
+      width:100%;
+      display:block;
+      border-radius:0;
+    }
+    .hero-overlay{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      background:rgba(0,0,0,0.3);
+      padding:20px;
+    }
+    .hero-overlay h1{
+      color:#fff;
+      font-size:clamp(1.5rem,3vw,2.4rem);
+      text-shadow:0 2px 12px rgba(0,0,0,.5);
+      text-align:center;
+      margin-bottom:8px;
+    }
+    .hero-overlay p{
+      color:rgba(255,255,255,.9);
+      font-size:1rem;
+      text-shadow:0 1px 8px rgba(0,0,0,.4);
+      text-align:center;
+      max-width:500px;
+    }
+    .hero-overlay .btn-primary{
+      background:var(--primary-gold);
+      color:var(--primary-blue);
+      margin-top:12px;
+    }
+    .hero-overlay .btn-primary:hover{background:#b8973a;}
+
+    /* ===== BONEKA BRAND BAR ===== */
+    .ellio-brand-bar{
+      background:var(--primary-blue);
+      padding:10px 0;
+      border-bottom:3px solid var(--primary-gold);
+    }
+    .ellio-brand-bar .wrap{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .ellio-brand-bar .logo-text{
+      font-family:'Fraunces',serif;
+      font-weight:700;
+      font-size:1.4rem;
+      color:var(--primary-gold);
+      letter-spacing:.05em;
+    }
+    .ellio-brand-bar .logo-text span{color:#fff;}
+    .ellio-brand-bar .tagline{
+      color:rgba(255,255,255,.7);
+      font-size:.75rem;
+      font-style:italic;
+    }
+    .ellio-brand-bar .pharmacist-info{
+      color:rgba(255,255,255,.8);
+      font-size:.7rem;
+      font-family:'IBM Plex Mono',monospace;
+      text-align:right;
+    }
+    .ellio-brand-bar .pharmacist-info strong{color:var(--primary-gold);}
+
+    /* ===== CART SIDEBAR STYLES ===== */
+    .cart-sidebar h2{
+      font-size:1.1rem;
+      margin:0 0 12px 0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:2px solid var(--primary-gold);
+      padding-bottom:10px;
+      color:var(--primary-blue);
+    }
+    .cart-sidebar h2 .badge{
+      background:var(--primary-gold);
+      color:var(--primary-blue);
+      border-radius:999px;
+      padding:2px 10px;
+      font-size:.75rem;
+      font-weight:700;
+    }
+    .cart-items-list{
+      flex:1;
+      overflow-y:auto;
+      margin-bottom:12px;
+    }
+    .cart-item-sidebar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:8px 0;
+      border-bottom:1px solid var(--paper-dim);
+      font-size:.85rem;
+      gap:8px;
+    }
+    .cart-item-sidebar .info{flex:1;min-width:0;}
+    .cart-item-sidebar .name{font-weight:600;font-size:.82rem;color:var(--primary-blue);}
+    .cart-item-sidebar .pack{font-size:.7rem;color:#8b8570;}
+    .cart-item-sidebar .qty-price{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+    .cart-item-sidebar .qty-price .qty{font-weight:600;min-width:20px;text-align:center;}
+    .cart-item-sidebar .qty-price .price{font-weight:600;color:var(--primary-blue);font-size:.82rem;min-width:60px;text-align:right;}
+    .cart-item-sidebar .remove-btn{background:none;border:none;color:var(--cross);cursor:pointer;font-size:1rem;padding:0 4px;opacity:.6;}
+    .cart-item-sidebar .remove-btn:hover{opacity:1;}
+    .cart-summary{border-top:2px solid var(--primary-gold);padding-top:12px;margin-top:4px;}
+    .cart-summary .row{display:flex;justify-content:space-between;font-size:.9rem;padding:3px 0;color:#4A5A50;}
+    .cart-summary .row.total{font-weight:700;font-size:1.05rem;color:var(--primary-blue);border-top:1px solid var(--line);padding-top:8px;margin-top:4px;}
+    .cart-summary .row .label{color:#4A5A50;}
+    .cart-summary .row .value{font-weight:600;}
+    .cart-actions-sidebar{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+    .cart-actions-sidebar .btn{width:100%;justify-content:center;padding:12px;font-size:.9rem;}
+    .cart-actions-sidebar .btn-whatsapp{background:var(--whatsapp);color:#fff;}
+    .cart-actions-sidebar .btn-whatsapp:hover{background:var(--whatsapp-dark);}
+    .cart-actions-sidebar .btn-outline{background:transparent;border:1px solid var(--line);color:var(--text-dark);}
+    .cart-actions-sidebar .btn-outline:hover{background:var(--paper-dim);}
+    .empty-cart-msg{text-align:center;color:#8b8570;padding:40px 0;font-size:.9rem;}
+    .empty-cart-msg .icon{font-size:2.4rem;display:block;margin-bottom:8px;}
+
+    /* ===== PRICE TOGGLE ===== */
+    .price-toggle{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      background:var(--bg-white);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      margin-bottom:12px;
+      font-size:.8rem;
+    }
+    .price-toggle .switch{
+      position:relative;
+      width:36px;
+      height:20px;
+      background:#ccc;
+      border-radius:10px;
+      cursor:pointer;
+      transition:background .3s;
+      flex-shrink:0;
+    }
+    .price-toggle .switch.active{background:var(--primary-blue);}
+    .price-toggle .switch .slider{
+      position:absolute;
+      top:2px;
+      left:2px;
+      width:16px;
+      height:16px;
+      background:#fff;
+      border-radius:50%;
+      transition:transform .3s;
+    }
+    .price-toggle .switch.active .slider{transform:translateX(16px);}
+
+    /* ===== MEDICINE ITEMS ===== */
+    .med-search-section{
+      background:var(--bg-white);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:16px;
+      margin-bottom:16px;
+    }
+    .med-search-section input{
+      width:100%;
+      padding:12px 16px;
+      border:2px solid var(--line);
+      border-radius:var(--radius);
+      font-size:.95rem;
+      font-family:'IBM Plex Sans',sans-serif;
+    }
+    .med-search-section input:focus{outline:none;border-color:var(--primary-blue);}
+
+    .med-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:6px;
+      max-height:500px;
+      overflow-y:auto;
+      background:var(--bg-white);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:6px;
+    }
+    .med-item{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:8px 12px;
+      border-bottom:1px solid var(--paper-dim);
+      gap:8px;
+    }
+    .med-item:last-child{border-bottom:none;}
+    .med-item .info{flex:1;min-width:0;}
+    .med-item .name{font-weight:600;font-size:.88rem;color:var(--primary-blue);}
+    .med-item .pack{font-size:.75rem;color:#8b8570;}
+    .med-item .badge{font-size:.6rem;padding:1px 8px;border-radius:999px;margin-left:4px;}
+    .med-item .badge.popular{background:var(--primary-gold);color:#fff;}
+    .med-item .badge.rx{background:var(--cross);color:#fff;}
+    .med-item .actions{display:flex;align-items:center;gap:4px;flex-shrink:0;}
+    .med-item .qty-btn{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700;font-size:.85rem;}
+    .med-item .qty-btn:hover{background:var(--paper-dim);}
+    .med-item .qty{font-weight:600;min-width:20px;text-align:center;font-size:.9rem;}
+    .med-item .add-btn{background:var(--primary-blue);color:#fff;border:none;padding:4px 12px;border-radius:999px;font-weight:600;font-size:.75rem;cursor:pointer;white-space:nowrap;}
+    .med-item .add-btn:hover{background:var(--forest-dark);}
+    .med-item .add-btn.in-cart{background:var(--whatsapp);}
+
+    /* Specialities */
+    .speciality-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+      gap:12px;
+      margin-top:12px;
+    }
+    .speciality-card{
+      background:var(--bg-white);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:14px;
+      border-left:4px solid var(--primary-gold);
+    }
+    .speciality-card .field-tag{
+      font-family:'IBM Plex Mono',monospace;
+      font-size:.55rem;
+      text-transform:uppercase;
+      color:var(--primary-gold);
+      letter-spacing:.08em;
+      font-weight:600;
+    }
+    .speciality-card .name{font-weight:600;font-size:.88rem;color:var(--primary-blue);margin:4px 0 2px;}
+    .speciality-card .pack{font-size:.75rem;color:#8b8570;}
+    .speciality-card .price{font-weight:600;font-size:.82rem;color:var(--primary-blue);}
+    .speciality-card .actions{display:flex;align-items:center;gap:4px;margin-top:6px;flex-wrap:wrap;}
+    .speciality-card .qty-btn{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700;font-size:.85rem;}
+    .speciality-card .qty{font-weight:600;min-width:20px;text-align:center;}
+    .speciality-card .add-btn{background:var(--primary-blue);color:#fff;border:none;padding:4px 12px;border-radius:999px;font-weight:600;font-size:.75rem;cursor:pointer;}
+    .speciality-card .add-btn.in-cart{background:var(--whatsapp);}
+
+    .tab-btn.active{background:var(--primary-blue);color:#fff;border-color:var(--primary-blue);}
+    .tab-btn{background:var(--bg-white);border:1px solid var(--line);padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.82rem;color:var(--text-dark);}
+    .tab-btn:hover{border-color:var(--primary-blue);}
+
+    /* ===== UPLOAD SECTIONS ===== */
+    .upload-section{
+      background:var(--bg-white);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:20px;
+      margin-top:20px;
+    }
+    .upload-section h3{font-size:1rem;margin-bottom:4px;color:var(--primary-blue);}
+    .upload-section .sub{font-size:.82rem;color:#4A5A50;margin-bottom:12px;}
+    .upload-area{
+      border:2px dashed var(--line);
+      border-radius:var(--radius);
+      padding:20px;
+      text-align:center;
+      cursor:pointer;
+      transition:border-color .2s;
+    }
+    .upload-area:hover{border-color:var(--primary-blue);}
+    .upload-area input{display:none;}
+    .upload-area .icon{font-size:2rem;display:block;margin-bottom:4px;}
+    .upload-area .label{font-weight:600;color:var(--primary-blue);}
+    .upload-area .hint{font-size:.75rem;color:#8b8570;margin-top:2px;}
+    .preview-grid{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+    .preview-item{
+      position:relative;
+      width:70px;
+      height:70px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+    }
+    .preview-item img{width:100%;height:100%;object-fit:cover;}
+    .preview-item .remove{
+      position:absolute;
+      top:-6px;
+      right:-6px;
+      background:var(--cross);
+      color:#fff;
+      border:none;
+      border-radius:50%;
+      width:18px;
+      height:18px;
+      cursor:pointer;
+      font-size:.6rem;
+      line-height:18px;
+      text-align:center;
+    }
+    .insurance-number input{
+      width:100%;
+      padding:8px 12px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      font-size:.9rem;
+      margin-top:8px;
+    }
+    .insurance-chip{
+      display:inline-block;
+      background:var(--paper-dim);
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:.7rem;
+      font-weight:600;
+      margin:2px;
+      color:var(--primary-blue);
+    }
+
+    /* ===== OTHER SECTIONS ===== */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+    @media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+    .hours-card{background:var(--bg-white);border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
+    .hours-card h3{color:var(--primary-blue);}
+    .hours-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--paper-dim);font-size:.85rem;}
+    .hours-row:last-child{border-bottom:none;}
+    .hours-row.closed{color:var(--cross);font-weight:600;}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+    @media (max-width:800px){.services-grid{grid-template-columns:1fr 1fr;}}
+    @media (max-width:500px){.services-grid{grid-template-columns:1fr;}}
+    .service-card{background:var(--bg-white);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit;}
+    .service-card:hover{border-color:var(--primary-blue);}
+    .service-icon{flex:0 0 36px;height:36px;border-radius:50%;background:var(--paper-dim);display:flex;align-items:center;justify-content:center;}
+    .service-icon svg{width:20px;height:20px;stroke:var(--primary-blue);}
+    .service-card h3{font-size:.9rem;margin:0 0 2px;color:var(--primary-blue);}
+    .service-card p{font-size:.78rem;color:#4A5A50;margin:0;}
+    .service-detail{display:none;background:var(--bg-white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:16px;}
+    .service-detail:target{display:block;}
+
+    .insurance-grid{display:flex;gap:8px;flex-wrap:wrap;}
+    .ins-chip{background:var(--bg-white);border:1px solid var(--line);padding:8px 14px;border-radius:var(--radius);font-weight:600;font-size:.78rem;color:var(--primary-blue);}
+    .ins-chip::before{content:"✓";color:var(--primary-gold);font-weight:700;margin-right:4px;}
+    .partners-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;}
+    .partner-chip{background:var(--bg-white);border:1px solid var(--line);border-radius:var(--radius);padding:12px;text-align:center;font-weight:600;font-size:.8rem;color:var(--primary-blue);}
+    .partner-chip .type{font-weight:400;font-size:.65rem;color:#8b8570;display:block;margin-top:2px;}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+    @media (max-width:800px){.steps{grid-template-columns:1fr 1fr;}}
+    @media (max-width:500px){.steps{grid-template-columns:1fr;}}
+    .step{background:var(--bg-white);border:1px solid var(--line);border-radius:var(--radius);padding:16px;}
+    .step .num{font-family:'Fraunces',serif;font-size:1.4rem;color:var(--primary-gold);font-weight:600;}
+    .step h3{font-size:.9rem;margin:6px 0 4px;color:var(--primary-blue);}
+    .step p{font-size:.82rem;color:#4A5A50;margin:0;}
+    .delivery-note{background:var(--primary-blue);color:#fff;padding:18px 22px;border-radius:var(--radius);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:20px;}
+    .delivery-note h3{color:var(--primary-gold);font-size:1rem;margin:0 0 2px;}
+    .delivery-note p{margin:0;font-size:.85rem;opacity:.85;color:#fff;}
+    .delivery-note .btn-whatsapp{background:var(--whatsapp);color:#fff;}
+    .delivery-note .btn-whatsapp:hover{background:var(--whatsapp-dark);}
+
+    .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+    @media (max-width:800px){.review-grid{grid-template-columns:1fr;}}
+    .review-card{background:var(--bg-white);border:1px solid var(--line);border-radius:var(--radius);padding:16px;}
+    .review-card .stars{color:var(--primary-gold);letter-spacing:2px;}
+    .review-card p{font-size:.85rem;color:#3d4a41;margin:4px 0 6px;}
+    .review-card .who{font-size:.75rem;color:#8b8570;font-weight:600;}
+    .rate-box{background:var(--paper-dim);border:1px dashed var(--line);border-radius:var(--radius);padding:20px;text-align:center;margin-top:20px;}
+    .rate-stars{font-size:1.6rem;cursor:pointer;letter-spacing:4px;color:#d8d2bb;user-select:none;}
+    .rate-stars .lit{color:var(--primary-gold);}
+    .rate-msg{margin-top:6px;font-size:.82rem;color:var(--primary-blue);font-weight:600;min-height:1.2em;}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+    @media (max-width:800px){.contact-grid{grid-template-columns:1fr;}}
+    .contact-form{background:var(--bg-white);border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
+    .field{margin-bottom:12px;}
+    .field label{display:block;font-size:.78rem;font-weight:600;margin-bottom:4px;color:var(--primary-blue);}
+    .field input,.field textarea{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:3px;font-family:'IBM Plex Sans';font-size:.9rem;}
+    .info-card{background:var(--bg-white);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;}
+    .info-card .label{font-family:'IBM Plex Mono',monospace;font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:#8b8570;}
+    .info-card .value{font-weight:600;margin-top:2px;color:var(--primary-blue);}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:10px 20px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:.9rem;
+      text-decoration:none;
+      border:1px solid transparent;
+      cursor:pointer;
+      font-family:'IBM Plex Sans',sans-serif;
+    }
+    .btn-primary{background:var(--primary-blue);color:#fff;}
+    .btn-primary:hover{background:var(--forest-dark);}
+    .btn-ghost{background:transparent;border-color:var(--line);color:var(--text-dark);}
+    .btn-ghost:hover{border-color:var(--primary-blue);}
+    .btn-whatsapp{background:var(--whatsapp);color:#fff;}
+    .btn-whatsapp:hover{background:var(--whatsapp-dark);}
+    .btn-sm{padding:6px 14px;font-size:.78rem;}
+    .btn-outline{background:transparent;border:1px solid var(--line);color:var(--text-dark);}
+    .btn-outline:hover{background:var(--paper-dim);}
+
+    .essentials-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:var(--primary-blue);
+      color:#fff;
+      padding:10px 18px;
+      border-radius:var(--radius);
+      text-decoration:none;
+      font-weight:600;
+      font-size:.85rem;
+    }
+    .essentials-link:hover{background:var(--forest-dark);}
+
+    .storefront-card{background:var(--bg-white);border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:16px;}
+    .storefront-card img{width:100%;height:auto;border-radius:4px;display:block;}
+    .storefront-caption{font-family:'IBM Plex Mono',monospace;font-size:.6rem;color:#8b8570;text-align:center;padding:6px 0 0;}
+
+    .emblem-badge{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+    .emblem-badge svg{width:60px;height:60px;}
+    .emblem-badge .etext{font-size:.65rem;color:#4A5A50;}
+
+    .credential-row{display:flex;gap:10px;flex-wrap:wrap;}
+    .credential-chip{background:var(--bg-white);border:1px solid var(--line);border-radius:var(--radius);padding:8px 12px;font-size:.75rem;}
+    .credential-chip .k{font-family:'IBM Plex Mono',monospace;font-size:.6rem;text-transform:uppercase;color:#8b8570;display:block;}
+    .map-frame{
+      width:100%;
+      height:240px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      margin-top:8px;
+      position:relative;
+    }
+    .map-frame iframe{
+      width:100%;
+      height:100%;
+      border:0;
+    }
+    .location-line{font-size:.82rem;color:#4A5A50;margin-top:8px;}
+
+    footer{background:var(--primary-blue);color:rgba(255,255,255,.8);padding:24px 0 16px;font-size:.8rem;}
+    .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center;}
+    footer a{text-decoration:none;color:var(--primary-gold);}
+    .footer-brand{font-family:'Fraunces',serif;font-weight:700;color:var(--primary-gold);font-size:1.1rem;text-transform:uppercase;letter-spacing:.05em;}
+    .footer-brand span{color:#fff;}
+    .footer-fine{border-top:1px solid rgba(255,255,255,.12);margin-top:14px;padding-top:12px;font-size:.7rem;opacity:.6;text-align:center;}
+
+    .wa-float{display:none;}
+    @media (max-width:900px){
+      .wa-float{
+        display:flex;
+        position:fixed;
+        bottom:16px;
+        right:16px;
+        z-index:60;
+        background:var(--whatsapp);
+        color:#fff;
+        width:52px;
+        height:52px;
+        border-radius:50%;
+        align-items:center;
+        justify-content:center;
+        box-shadow:0 4px 16px rgba(18,140,78,.4);
+        text-decoration:none;
+        animation:pulse 2.6s infinite;
+      }
+      @keyframes pulse{
+        0%{box-shadow:0 0 0 0 rgba(37,211,102,.4);}
+        70%{box-shadow:0 0 0 12px rgba(37,211,102,0);}
+        100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+      }
+      .wa-float svg{width:24px;height:24px;}
+    }
+
+    /* ===== PARTNER LOGOS SECTION ===== */
+    .partner-logos{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px 20px;
+      align-items:center;
+      justify-content:center;
+      padding:12px 0;
+    }
+    .partner-logos .logo-item{
+      font-family:'IBM Plex Mono',monospace;
+      font-size:.7rem;
+      font-weight:600;
+      color:var(--primary-blue);
+      background:var(--bg-white);
+      padding:6px 14px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      letter-spacing:.03em;
+    }
+    .partner-logos .logo-item.gold{background:var(--primary-gold);color:#fff;border-color:var(--primary-gold);}
+    .partner-logos .logo-item.blue{background:var(--primary-blue);color:#fff;border-color:var(--primary-blue);}
+
+    /* ===== HERO BANNER IMAGE ===== */
+    .hero-banner-img{
+      width:100%;
+      height:auto;
+      display:block;
+      max-height:320px;
+      object-fit:cover;
+    }
+    .hero-content{
+      padding:30px 24px;
+      background:var(--primary-blue);
+      color:#fff;
+      text-align:center;
+    }
+    .hero-content h1{
+      color:#fff;
+      font-size:clamp(1.6rem,3vw,2.4rem);
+      margin-bottom:6px;
+    }
+    .hero-content .sub{
+      color:var(--primary-gold);
+      font-size:.85rem;
+      font-family:'IBM Plex Mono',monospace;
+      letter-spacing:.1em;
+    }
+    .hero-content .lead{
+      color:rgba(255,255,255,.85);
+      font-size:.95rem;
+      max-width:500px;
+      margin:8px auto 16px;
+    }
+    .hero-stats{
+      display:flex;
+      justify-content:center;
+      gap:30px;
+      flex-wrap:wrap;
+      margin:12px 0 0;
+    }
+    .hero-stats .stat{
+      text-align:center;
+    }
+    .hero-stats .stat .num{
+      font-size:1.2rem;
+      font-weight:700;
+      color:var(--primary-gold);
+      display:block;
+    }
+    .hero-stats .stat .label{
+      font-size:.7rem;
+      opacity:.7;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== BONEKA PHARMACY BRAND BAR ===== -->
+<div class="ellio-brand-bar">
+  <div class="wrap">
+    <div class="logo-text">BONEKA <span>PHARMACY</span></div>
+    <div class="tagline">Votre Vie, Notre Priorité · Your Life. Our Priority</div>
+    <div class="pharmacist-info">
+      <strong>Boneka Digital Demo</strong><br>
+      TEL: 0787 517 121<br>
+      RWA-FDA / DEMO (0000 / 0000)
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP LAYOUT ===== -->
+<div class="app-layout">
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="main-content">
+
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="42" y="4" width="36" height="112" rx="9" fill="#1E8449"/>
+            <rect x="4" y="42" width="112" height="36" rx="9" fill="#1E8449"/>
+            <path d="M60 34 L63.5 28 L56.5 28 Z" fill="#FFFFFF"/>
+            <line x1="60" y1="30" x2="60" y2="90" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            <path d="M60 34 C49 39, 49 49, 60 54 C71 59, 71 67, 60 73 C51 77, 51 83, 58 87" stroke="#FFFFFF" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span class="ellio">BONEKA</span> <span class="pharma">PHARMACY</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <nav class="links" id="navLinks">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#medicines">Medicines</a>
+          <a href="#upload-section">Upload</a>
+          <a href="#insurance">Insurance</a>
+          <a href="#partners">Partners</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== HERO WITH BANNER IMAGE ===== -->
+    <section class="hero">
+      <div style="background:linear-gradient(135deg, #1a3a5c 0%, #2a5a7c 100%);padding:0;">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1080' height='320' viewBox='0 0 1080 320'%3E%3Crect width='1080' height='320' fill='%231a3a5c'/%3E%3Crect x='0' y='0' width='1080' height='320' fill='url(%23g)'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23c9a84c' stop-opacity='0.1'/%3E%3Cstop offset='100%25' stop-color='%23c9a84c' stop-opacity='0.05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x='540' y='140' text-anchor='middle' font-family='Fraunces,serif' font-size='52' fill='%23c9a84c' font-weight='700'%3EBONEKA PHARMACY%3C/text%3E%3Ctext x='540' y='185' text-anchor='middle' font-family='IBM Plex Mono,monospace' font-size='18' fill='rgba(255,255,255,0.8)'%3ESHOP ONLINE %26 BUY HERE%3C/text%3E%3Crect x='390' y='210' width='300' height='40' rx='20' fill='%23c9a84c'/%3E%3Ctext x='540' y='236' text-anchor='middle' font-family='IBM Plex Sans,sans-serif' font-size='14' fill='%231a3a5c' font-weight='600'%3E📱 Order via WhatsApp — One Click%3C/text%3E%3C/svg%3E"
+             alt="Boneka Pharmacy Banner" class="hero-banner-img">
+      </div>
+      <div class="hero-content">
+        <div class="sub">📍 NYARUGENGE · KIGALI</div>
+        <h1>Your health, our priority</h1>
+        <p class="lead">Order your medicines online, upload your prescription and insurance, and send everything on WhatsApp.</p>
+        <div class="hero-stats">
+          <div class="stat"><span class="num" id="heroCartCount">0</span><span class="label">Medicines in Cart</span></div>
+          <div class="stat"><span class="num" id="heroPrescCount">0</span><span class="label">Prescriptions</span></div>
+          <div class="stat"><span class="num" id="heroInsCount">0</span><span class="label">Insurance Cards</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PARTNER LOGOS ===== -->
+    <section style="background:var(--bg-white);padding:12px 0;border-bottom:1px solid var(--line);">
+      <div class="wrap">
+        <div class="partner-logos">
+          <span class="logo-item gold">RSSB</span>
+          <span class="logo-item">MINUBUMWE</span>
+          <span class="logo-item">ASA INTERNATIONAL</span>
+          <span class="logo-item blue">Sanlam</span>
+          <span class="logo-item">BDMI</span>
+          <span class="logo-item">Uzima Chicken</span>
+          <span class="logo-item">OLDMUTUAL</span>
+          <span class="logo-item">OZ Health & Wellness</span>
+          <span class="logo-item">EDEN CARE</span>
+          <span class="logo-item">ITM</span>
+          <span class="logo-item">ARTISANAL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" style="padding:40px 0;">
+      <div class="wrap about-grid">
+        <div>
+          <div class="eyebrow" style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-blue);">About us</div>
+          <h2>Your trusted pharmacy partner</h2>
+          <p>Boneka Pharmacy is a licensed pharmacy located in Kigali. We are committed to providing quality healthcare products and services to our community. We combine professional pharmaceutical expertise with compassionate care.</p>
+          <div class="credential-row">
+            <div class="credential-chip"><span class="k">Pharmacist</span>Boneka Digital Demo</div>
+            <div class="credential-chip"><span class="k">License</span>RWA-FDA / DEMO</div>
+            <div class="credential-chip"><span class="k">Established</span>2026</div>
+          </div>
+          <ul style="list-style:none;padding:0;margin:12px 0 0;">
+            <li style="display:flex;gap:8px;margin-bottom:6px;font-size:.9rem;">✓ Licensed pharmacists on site</li>
+            <li style="display:flex;gap:8px;margin-bottom:6px;font-size:.9rem;">✓ Genuine, quality-checked medicine</li>
+            <li style="display:flex;gap:8px;margin-bottom:6px;font-size:.9rem;">✓ Private consultation available</li>
+          </ul>
+          <div class="location-line">📍 Kigali, Rwanda</div>
+          <div class="map-frame">
+            <iframe src="https://maps.google.com/maps?q=Kigali,Rwanda&z=15&output=embed" loading="lazy" allowfullscreen></iframe>
+          </div>
+        </div>
+        <div>
+          <div class="hours-card">
+            <h3>Opening hours</h3>
+            <div class="hours-row"><span>Monday – Saturday</span><span>9:00 AM – 8:00 PM</span></div>
+            <div class="hours-row closed"><span>Sunday</span><span>🔴 CLOSED</span></div>
+          </div>
+          <!-- Storefront Photo -->
+          <div class="storefront-card">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%23E4E0CB'/%3E%3Crect x='10' y='10' width='380' height='200' fill='%23F6F3E7' stroke='%231a3a5c' stroke-width='2' rx='4'/%3E%3Crect x='10' y='10' width='380' height='36' fill='%231a3a5c' rx='4'/%3E%3Crect x='10' y='46' width='380' height='164' fill='%23F6F3E7'/%3E%3Ctext x='200' y='35' text-anchor='middle' font-family='Fraunces,serif' font-size='20' fill='%23c9a84c' font-weight='700'%3EBONEKA PHARMACY%3C/text%3E%3Cg transform='translate(180,10)'%3E%3Crect x='-20' y='-8' width='40' height='16' rx='3' fill='%23c9a84c'/%3E%3Crect x='-8' y='-20' width='16' height='40' rx='3' fill='%23c9a84c'/%3E%3C/g%3E%3Crect x='30' y='70' width='80' height='100' fill='%23CFE3D6' stroke='%231a3a5c' stroke-width='1.5' rx='2'/%3E%3Crect x='290' y='70' width='80' height='100' fill='%23CFE3D6' stroke='%231a3a5c' stroke-width='1.5' rx='2'/%3E%3Crect x='40' y='100' width='12' height='22' fill='%23c9a84c'/%3E%3Crect x='60' y='95' width='12' height='27' fill='%231a3a5c'/%3E%3Crect x='80' y='105' width='12' height='18' fill='%23c9a84c'/%3E%3Crect x='300' y='100' width='12' height='22' fill='%231a3a5c'/%3E%3Crect x='320' y='95' width='12' height='27' fill='%23c9a84c'/%3E%3Crect x='340' y='105' width='12' height='18' fill='%231a3a5c'/%3E%3Crect x='170' y='85' width='60' height='85' fill='%231a3a5c' rx='2'/%3E%3Crect x='178' y='95' width='44' height='55' fill='%23CFE3D6' rx='2'/%3E%3Ccircle cx='212' cy='130' r='3' fill='%23c9a84c'/%3E%3Crect x='0' y='210' width='400' height='30' fill='%23DAD5C4'/%3E%3Ctext x='200' y='230' text-anchor='middle' font-family='Fraunces,serif' font-size='12' fill='%231a3a5c' font-weight='600'%3EBONEKA PHARMACY · KIGALI%3C/text%3E%3C/svg%3E"
+             alt="Boneka Pharmacy Storefront" style="width:100%;height:auto;border-radius:4px;display:block;">
+            <div class="storefront-caption">Boneka Pharmacy · Kigali, Rwanda</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services" style="background:var(--paper-dim);padding:40px 0;">
+      <div class="wrap">
+        <div class="eyebrow" style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-blue);">Services</div>
+        <h2>Full pharmacy care</h2>
+        <div class="services-grid">
+          <a href="#service-prescription" class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1a3a5c" stroke-width="1.8"><path d="M9 3h6v4H9zM7 7h10l1 13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9 12h6M12 9v6"/></svg></div>
+            <div><h3>Prescriptions</h3><p>Fill & refill</p></div>
+          </a>
+          <a href="#service-checkups" class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1a3a5c" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <div><h3>Health checks</h3><p>BP & glucose</p></div>
+          </a>
+          <a href="#service-vaccinations" class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1a3a5c" stroke-width="1.8"><path d="M12 2l3 6 6 1-4.5 4.5L17 20l-5-3-5 3 1.5-6.5L4 9l6-1z"/></svg></div>
+            <div><h3>Vaccinations</h3><p>Routine & seasonal</p></div>
+          </a>
+          <a href="#service-consultation" class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1a3a5c" stroke-width="1.8"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
+            <div><h3>Consultations</h3><p>Pharmacist guidance</p></div>
+          </a>
+          <a href="#service-baby" class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1a3a5c" stroke-width="1.8"><rect x="4" y="8" width="16" height="12" rx="1"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg></div>
+            <div><h3>Baby & mother</h3><p>Essentials in stock</p></div>
+          </a>
+          <a href="#service-delivery" class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1a3a5c" stroke-width="1.8"><rect x="3" y="11" width="13" height="6" rx="1"/><path d="M16 13h3l2 2v2h-5z"/><circle cx="7" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></div>
+            <div><h3>Home delivery</h3><p>Same-day Kigali</p></div>
+          </a>
+        </div>
+        <div id="service-prescription" class="service-detail"><a href="#services" style="font-size:.78rem;">← Back</a><h2>Prescription filling</h2><p>Bring or send your ordonnance — we prepare it and track refills.</p></div>
+        <div id="service-checkups" class="service-detail"><a href="#services" style="font-size:.78rem;">← Back</a><h2>Health checks</h2><p>Walk-in for blood pressure and glucose checks. Quick results.</p></div>
+        <div id="service-vaccinations" class="service-detail"><a href="#services" style="font-size:.78rem;">← Back</a><h2>Vaccinations</h2><p>Flu, tetanus, hepatitis B, and more. Call ahead to check.</p></div>
+        <div id="service-consultation" class="service-detail"><a href="#services" style="font-size:.78rem;">← Back</a><h2>Pharmacist consultation</h2><p>Free one-on-one guidance on medication use and dosage.</p></div>
+        <div id="service-baby" class="service-detail"><a href="#services" style="font-size:.78rem;">← Back</a><h2>Baby & mother care</h2><p>Formula, prenatal vitamins, hygiene products, and more.</p></div>
+        <div id="service-delivery" class="service-detail"><a href="#services" style="font-size:.78rem;">← Back</a><h2>Home delivery</h2><p>Same-day delivery in Kigali for confirmed, paid orders.</p></div>
+      </div>
+    </section>
+
+    <!-- ===== MEDICINES ===== -->
+    <section id="medicines" style="padding:40px 0;">
+      <div class="wrap">
+        <div class="eyebrow" style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-blue);">Catalogue</div>
+        <h2>Browse medicines</h2>
+        <p style="color:#4A5A50;font-size:.95rem;">Search for generic medicines, popular items, and specialities.</p>
+
+        <!-- Price Toggle -->
+        <div class="price-toggle">
+          <span style="font-weight:600;">💰 Show prices:</span>
+          <div class="switch" id="priceToggle">
+            <div class="slider"></div>
+          </div>
+          <span style="font-size:.7rem;color:#8b8570;">(Owner toggle)</span>
+        </div>
+
+        <!-- Search -->
+        <div class="med-search-section">
+          <input type="text" id="medSearchInput" placeholder="🔍 Search for a medicine... (e.g. Paracetamol, Amoxicillin)">
+        </div>
+
+        <!-- Tabs -->
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+          <button class="btn btn-sm tab-btn active" data-tab="all">All</button>
+          <button class="btn btn-sm tab-btn" data-tab="popular">⭐ Most Requested</button>
+          <button class="btn btn-sm tab-btn" data-tab="specialities">🔬 Specialities</button>
+        </div>
+
+        <!-- Medicine Grid -->
+        <div id="medGrid" class="med-grid"></div>
+        <div id="specialityGrid" class="speciality-grid" style="display:none;"></div>
+
+        <div style="margin-top:16px;">
+          <a href="https://www.rwandafda.gov.rw/index.php?option=com_content&view=article&id=168&Itemid=313" target="_blank" class="essentials-link">
+            📋 National List of Essential Medicines
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UPLOAD SECTION ===== -->
+    <section id="upload-section" style="background:var(--paper-dim);padding:40px 0;">
+      <div class="wrap">
+        <div class="eyebrow" style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-blue);">Upload</div>
+        <h2>Prescription & Insurance</h2>
+        <p style="color:#4A5A50;font-size:.95rem;">Upload or take a photo of your prescription and insurance card.</p>
+
+        <!-- Prescription -->
+        <div class="upload-section">
+          <h3>📋 Prescription</h3>
+          <p class="sub">Upload a photo of your ordonnance. Multiple files allowed.</p>
+          <div class="upload-area" id="prescriptionDrop">
+            <span class="icon">📸</span>
+            <div class="label">Tap to upload or take a photo</div>
+            <div class="hint">JPG, PNG, PDF · Multiple files</div>
+            <input type="file" id="prescriptionInput" accept="image/*,application/pdf" multiple capture="environment">
+          </div>
+          <div class="preview-grid" id="prescriptionPreview"></div>
+          <div style="margin-top:6px;font-size:.78rem;color:#8b8570;"><span id="prescriptionCount">0</span> file(s) uploaded</div>
+        </div>
+
+        <!-- Insurance -->
+        <div class="upload-section">
+          <h3>💳 Insurance Card</h3>
+          <p class="sub">Upload a photo of your insurance card or enter your policy number.</p>
+          <div style="margin-bottom:10px;">
+            <span style="font-weight:600;font-size:.8rem;color:var(--primary-blue);">Accepted insurers:</span>
+            <span class="insurance-chip">RSSB</span>
+            <span class="insurance-chip">MINUBUMWE</span>
+            <span class="insurance-chip">ASA INTERNATIONAL</span>
+            <span class="insurance-chip">Sanlam</span>
+            <span class="insurance-chip">BDMI</span>
+            <span class="insurance-chip">Uzima Chicken</span>
+            <span class="insurance-chip">OLDMUTUAL</span>
+            <span class="insurance-chip">OZ Health & Wellness</span>
+            <span class="insurance-chip">EDEN CARE</span>
+            <span class="insurance-chip">ITM</span>
+          </div>
+          <div class="upload-area" id="insuranceDrop">
+            <span class="icon">💳</span>
+            <div class="label">Tap to upload or take a photo</div>
+            <div class="hint">JPG, PNG</div>
+            <input type="file" id="insuranceInput" accept="image/*" capture="environment">
+          </div>
+          <div class="preview-grid" id="insurancePreview"></div>
+          <div class="insurance-number">
+            <label style="font-weight:600;font-size:.8rem;color:var(--primary-blue);">Policy / Card Number:</label>
+            <input type="text" id="insuranceNumber" placeholder="e.g. RSSB-2024-XXXXX">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INSURANCE LIST ===== -->
+    <section id="insurance" style="padding:40px 0;">
+      <div class="wrap">
+        <div class="eyebrow" style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-blue);">Insurance</div>
+        <h2>We work with these insurers</h2>
+        <div class="insurance-grid">
+          <span class="ins-chip">RSSB</span>
+          <span class="ins-chip">MINUBUMWE</span>
+          <span class="ins-chip">ASA INTERNATIONAL</span>
+          <span class="ins-chip">Sanlam</span>
+          <span class="ins-chip">BDMI</span>
+          <span class="ins-chip">Uzima Chicken</span>
+          <span class="ins-chip">OLDMUTUAL</span>
+          <span class="ins-chip">OZ Health & Wellness</span>
+          <span class="ins-chip">EDEN CARE</span>
+          <span class="ins-chip">ITM</span>
+          <span class="ins-chip">ARTISANAL</span>
+          <span class="ins-chip">Cash / MoMo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PARTNERS (Hospitals only) ===== -->
+    <section id="partners" style="background:var(--paper-dim);padding:40px 0;">
+      <div class="wrap">
+        <div class="eyebrow" style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-blue);">Partners</div>
+        <h2>Hospitals we work with</h2>
+        <div class="partners-grid">
+          <div class="partner-chip">Kigali University Teaching Hospital (CHUK) <span class="type">Hospital</span></div>
+          <div class="partner-chip">King Faisal Hospital <span class="type">Hospital</span></div>
+          <div class="partner-chip">Rwanda Military Hospital (RMH) <span class="type">Hospital</span></div>
+          <div class="partner-chip">La Croix Hospital <span class="type">Hospital</span></div>
+          <div class="partner-chip">Kibagabaga Hospital <span class="type">Hospital</span></div>
+          <div class="partner-chip">Nyarugenge District Hospital <span class="type">Hospital</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DELIVERY ===== -->
+    <section id="delivery" style="padding:40px 0;">
+      <div class="wrap">
+        <div class="eyebrow" style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-blue);">How it works</div>
+        <h2>From phone to hand</h2>
+        <div class="steps">
+          <div class="step"><div class="num">01</div><h3>Browse & add</h3><p>Search and add medicines to your cart.</p></div>
+          <div class="step"><div class="num">02</div><h3>Upload docs</h3><p>Add prescription and insurance card.</p></div>
+          <div class="step"><div class="num">03</div><h3>Send order</h3><p>Click "Send via WhatsApp".</p></div>
+          <div class="step"><div class="num">04</div><h3>Confirm & deliver</h3><p>We'll check stock and prepare.</p></div>
+        </div>
+        <div class="delivery-note">
+          <div><h3>🚚 Home delivery, Kigali-wide</h3><p>Same-day delivery for confirmed orders.</p></div>
+          <a class="btn btn-whatsapp" href="https://wa.me/250787517121?text=Muraho%2C%20ndashaka%20kubaza%20kuri%20imiti" target="_blank">Contact us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REVIEWS ===== -->
+    <section id="reviews" style="background:var(--paper-dim);padding:40px 0;">
+      <div class="wrap">
+        <div class="eyebrow" style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-blue);">Reviews</div>
+        <h2>What clients say</h2>
+        <div class="review-grid">
+          <div class="review-card"><div class="stars">★★★★★</div><p>"Confirmed medicine was in stock before I left work."</p><div class="who">— Kimironko</div></div>
+          <div class="review-card"><div class="stars">★★★★★</div><p>"They calculated my RSSB co-payment on WhatsApp."</p><div class="who">— Remera</div></div>
+          <div class="review-card"><div class="stars">★★★★☆</div><p>"Delivery came the same afternoon. Great service."</p><div class="who">— Nyarutarama</div></div>
+        </div>
+        <div class="rate-box">
+          <h3>Rate your visit</h3>
+          <div class="rate-stars" id="rateStars">★★★★★</div>
+          <div class="rate-msg" id="rateMsg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" style="padding:40px 0;">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="eyebrow" style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-blue);">Contact</div>
+          <h2>Ask us anything</h2>
+          <form class="contact-form" id="contactForm">
+            <div class="field"><label for="cname">Your name</label><input type="text" id="cname" placeholder="e.g. Uwase Marie"></div>
+            <div class="field"><label for="cmsg">Message</label><textarea id="cmsg" rows="3" placeholder="e.g. Is Amoxicillin available?"></textarea></div>
+            <button type="submit" class="btn btn-whatsapp" style="width:100%;justify-content:center;">Send via WhatsApp</button>
+          </form>
+        </div>
+        <div>
+          <div class="info-card"><div class="label">WhatsApp / Phone</div><div class="value">+250 787 517 121</div></div>
+          <div class="info-card"><div class="label">Email</div><div class="value">boneka.digital@gmail.com</div></div>
+          <div class="info-card"><div class="label">Website</div><div class="value">https://boneka-pharmacy-demo.vercel.app</div></div>
+          <div class="info-card"><div class="label">Hours</div><div class="value">Mon–Sat 9:00 AM – 8:00 PM · Sunday CLOSED</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">BONEKA <span>PHARMACY</span></div>
+            <div style="font-size:.7rem;opacity:.6;">Kigali, Rwanda</div>
+          </div>
+          <div>
+            <a href="https://wa.me/250787517121" target="_blank">WhatsApp +250 787 517 121</a> · <a href="mailto:boneka.digital@gmail.com">boneka.digital@gmail.com</a>
+          </div>
+        </div>
+        <div class="footer-fine">© 2026 Boneka Pharmacy — Website by Boneka Digital Ltd · boneka-digital.netlify.app</div>
+      </div>
+    </footer>
+
+  </div>
+  <!-- ===== END MAIN CONTENT ===== -->
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <h2>
+      🛒 Your Order
+      <span class="badge" id="cartBadgeSidebar">0</span>
+    </h2>
+
+    <div class="cart-items-list" id="cartItemsList">
+      <div class="empty-cart-msg">
+        <span class="icon">🛒</span>
+        Your cart is empty.<br>
+        <span style="font-size:.75rem;">Add medicines below</span>
+      </div>
+    </div>
+
+    <div class="cart-summary" id="cartSummary">
+      <div class="row"><span class="label">Subtotal</span><span class="value" id="cartSubtotal">0 RWF</span></div>
+      <div class="row"><span class="label">Delivery</span><span class="value" id="cartDelivery">2,000 RWF</span></div>
+      <div class="row total"><span class="label">Total</span><span class="value" id="cartTotal">2,000 RWF</span></div>
+    </div>
+
+    <div class="cart-actions-sidebar">
+      <button class="btn btn-whatsapp" id="sendCartBtnSidebar">📱 Order via WhatsApp</button>
+      <button class="btn btn-outline" id="clearCartBtnSidebar">🗑️ Clear Cart</button>
+    </div>
+  </div>
+  <!-- ===== END CART SIDEBAR ===== -->
+
+</div>
+<!-- ===== END APP LAYOUT ===== -->
+
+<!-- ===== FLOATING WHATSAPP (mobile) ===== -->
+<a class="wa-float" href="https://wa.me/250787517121?text=Muraho%2C%20ndashaka%20kubaza%20kuri%20imiti" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="white"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.697 4.611 1.902 6.483L4 29l7.712-1.85A11.94 11.94 0 0 0 16 27c6.627 0 12-5.373 12-12S22.628 3 16.001 3zm0 21.6c-1.98 0-3.822-.58-5.37-1.578l-.385-.24-4.573 1.097 1.12-4.46-.253-.398A9.56 9.56 0 0 1 5.4 15c0-5.845 4.756-10.6 10.601-10.6 5.845 0 10.6 4.755 10.6 10.6 0 5.846-4.755 10.6-10.6 10.6zm5.813-7.93c-.319-.16-1.884-.93-2.176-1.037-.292-.107-.505-.16-.717.16-.213.32-.824 1.037-1.01 1.25-.187.213-.373.24-.692.08-.319-.16-1.347-.497-2.567-1.585-.949-.847-1.59-1.893-1.777-2.213-.187-.32-.02-.492.14-.652.144-.144.319-.373.478-.56.16-.187.213-.32.32-.533.107-.213.053-.4-.027-.56-.08-.16-.717-1.73-.983-2.37-.259-.62-.522-.536-.717-.546l-.61-.011c-.213 0-.56.08-.853.4-.293.32-1.117 1.093-1.117 2.663 0 1.57 1.144 3.087 1.304 3.3.16.213 2.253 3.44 5.46 4.826.763.33 1.36.527 1.825.674.767.244 1.465.21 2.017.127.615-.092 1.884-.77 2.15-1.513.267-.744.267-1.38.187-1.514-.08-.133-.293-.213-.612-.373z"/></svg>
+</a>
+
+<script>
+// ============================================================
+//  BONEKA PHARMACY - COMPLETE ORDER SYSTEM
+// ============================================================
+
+(function(){
+  'use strict';
+
+  // ===== MEDICINE DATA =====
+  const medicines = [
+    { id: 1, name: "Paracetamol 500mg", pack: "Strip of 20 tablets", popular: true },
+    { id: 2, name: "Paracetamol 250mg", pack: "Strip of 20 tablets" },
+    { id: 3, name: "Ibuprofen 400mg", pack: "Strip of 10 tablets", popular: true },
+    { id: 4, name: "Ibuprofen 200mg", pack: "Strip of 10 tablets" },
+    { id: 5, name: "Aspirin 300mg", pack: "Strip of 10 tablets" },
+    { id: 6, name: "Diclofenac 50mg", pack: "Strip of 10 tablets" },
+    { id: 7, name: "Amoxicillin 500mg", pack: "Strip of 16 capsules", popular: true, rx: true },
+    { id: 8, name: "Amoxicillin 250mg", pack: "Strip of 16 capsules", rx: true },
+    { id: 9, name: "Ciprofloxacin 500mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 10, name: "Azithromycin 500mg", pack: "Strip of 3 tablets", popular: true, rx: true },
+    { id: 11, name: "Azithromycin 250mg", pack: "Strip of 6 tablets", rx: true },
+    { id: 12, name: "Doxycycline 100mg", pack: "Strip of 10 capsules", rx: true },
+    { id: 13, name: "Metronidazole 500mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 14, name: "Amlodipine 5mg", pack: "Strip of 10 tablets", popular: true, rx: true },
+    { id: 15, name: "Amlodipine 10mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 16, name: "Enalapril 5mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 17, name: "Lisinopril 5mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 18, name: "Losartan 50mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 19, name: "Atenolol 50mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 20, name: "Metformin 500mg", pack: "Strip of 10 tablets", popular: true, rx: true },
+    { id: 21, name: "Metformin 850mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 22, name: "Glibenclamide 5mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 23, name: "Cetirizine 10mg", pack: "Strip of 10 tablets", popular: true },
+    { id: 24, name: "Loratadine 10mg", pack: "Strip of 10 tablets" },
+    { id: 25, name: "Omeprazole 20mg", pack: "Strip of 10 capsules", popular: true },
+    { id: 26, name: "Pantoprazole 40mg", pack: "Strip of 10 tablets" },
+    { id: 27, name: "Ranitidine 150mg", pack: "Strip of 10 tablets" },
+    { id: 28, name: "Loperamide 2mg", pack: "Strip of 6 capsules" },
+    { id: 29, name: "Buscopan 10mg", pack: "Strip of 10 tablets" },
+    { id: 30, name: "Salbutamol 2mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 31, name: "Salbutamol Inhaler", pack: "200 doses", rx: true },
+    { id: 32, name: "Ambroxol 30mg", pack: "Strip of 10 tablets" },
+    { id: 33, name: "Artemether-Lumefantrine 20/120mg", pack: "Strip of 6 tablets", popular: true, rx: true },
+    { id: 34, name: "Quinine 300mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 35, name: "Vitamin C 500mg", pack: "Strip of 10 tablets", popular: true },
+    { id: 36, name: "Vitamin C 1000mg", pack: "Strip of 10 effervescent" },
+    { id: 37, name: "Multivitamin", pack: "Strip of 10 tablets" },
+    { id: 38, name: "Vitamin B Complex", pack: "Strip of 10 tablets" },
+    { id: 39, name: "Calcium 500mg + Vitamin D", pack: "Strip of 10 tablets" },
+    { id: 40, name: "Iron 200mg + Folic Acid", pack: "Strip of 10 tablets" },
+    { id: 41, name: "Folic Acid 5mg", pack: "Strip of 10 tablets" },
+    { id: 42, name: "Fluconazole 150mg", pack: "Strip of 1 capsule", rx: true },
+    { id: 43, name: "Clotrimazole Cream", pack: "20g tube" },
+    { id: 44, name: "Hydrocortisone Cream 1%", pack: "15g tube" },
+    { id: 45, name: "Betamethasone Cream", pack: "15g tube", rx: true },
+    { id: 46, name: "Calamine Lotion", pack: "100ml bottle" },
+    { id: 47, name: "Chloramphenicol Eye Drops", pack: "5ml bottle", rx: true },
+    { id: 48, name: "Acyclovir 200mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 49, name: "Amitriptyline 25mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 50, name: "Carbamazepine 200mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 51, name: "Warfarin 2mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 52, name: "Furosemide 40mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 53, name: "Allopurinol 100mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 54, name: "Diazepam 5mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 55, name: "Phenobarbital 30mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 56, name: "ORS", pack: "Sachet", popular: true },
+    { id: 57, name: "Zinc 20mg", pack: "Strip of 10 tablets" },
+    { id: 58, name: "Magnesium 250mg", pack: "Strip of 10 tablets" },
+    { id: 59, name: "Glucosamine 750mg", pack: "Strip of 10 tablets" },
+    { id: 60, name: "Probiotics", pack: "Strip of 10 capsules" },
+    { id: 61, name: "Digoxin 0.25mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 62, name: "Insulin (various)", pack: "Vial", rx: true },
+    { id: 63, name: "Mefenamic Acid 500mg", pack: "Strip of 10 tablets" },
+    { id: 64, name: "Piroxicam 20mg", pack: "Strip of 10 capsules" },
+    { id: 65, name: "Cloxacillin 500mg", pack: "Strip of 10 capsules", rx: true },
+    { id: 66, name: "Erythromycin 500mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 67, name: "Propranolol 10mg", pack: "Strip of 10 tablets", rx: true },
+    { id: 68, name: "Metoclopramide 10mg", pack: "Strip of 10 tablets" },
+    { id: 69, name: "Cough Syrup", pack: "100ml bottle" },
+    { id: 70, name: "Povidone-Iodine Ointment", pack: "20g tube" },
+  ];
+
+  // Specialities
+  const specialities = [
+    { id: 201, name: "Atorvastatin 20mg", pack: "Box of 30 tablets", field: "Cardiology", price: "15,000 RWF" },
+    { id: 202, name: "Clopidogrel 75mg", pack: "Box of 28 tablets", field: "Cardiology", price: "12,000 RWF" },
+    { id: 203, name: "Levetiracetam 500mg", pack: "Box of 30 tablets", field: "Neurology", price: "18,000 RWF" },
+    { id: 204, name: "Pregabalin 75mg", pack: "Box of 14 capsules", field: "Neurology", price: "10,000 RWF" },
+    { id: 205, name: "Mifepristone 200mg", pack: "Box of 1 tablet", field: "Obstetrics", price: "8,500 RWF" },
+    { id: 206, name: "Misoprostol 200mcg", pack: "Box of 4 tablets", field: "Obstetrics", price: "6,000 RWF" },
+    { id: 207, name: "Amoxicillin Suspension 125mg/5ml", pack: "100ml bottle", field: "Pediatrics", price: "4,500 RWF" },
+    { id: 208, name: "Paracetamol Suspension 120mg/5ml", pack: "100ml bottle", field: "Pediatrics", price: "3,000 RWF" },
+  ];
+
+  // ===== STATE =====
+  let cart = [];
+  let prescriptionFiles = [];
+  let insuranceFile = null;
+  let showPrice = false;
+  const PHARMACY_WHATSAPP = '250787517121';
+
+  // ===== DOM REFS =====
+  const medGrid = document.getElementById('medGrid');
+  const specialityGrid = document.getElementById('specialityGrid');
+  const searchInput = document.getElementById('medSearchInput');
+  const cartItemsList = document.getElementById('cartItemsList');
+  const cartBadge = document.getElementById('cartBadgeSidebar');
+  const cartSubtotal = document.getElementById('cartSubtotal');
+  const cartTotal = document.getElementById('cartTotal');
+  const cartDelivery = document.getElementById('cartDelivery');
+  const priceToggle = document.getElementById('priceToggle');
+  const sendCartBtn = document.getElementById('sendCartBtnSidebar');
+  const clearCartBtn = document.getElementById('clearCartBtnSidebar');
+  const heroCartCount = document.getElementById('heroCartCount');
+  const heroPrescCount = document.getElementById('heroPrescCount');
+  const heroInsCount = document.getElementById('heroInsCount');
+
+  // Upload refs
+  const prescriptionInput = document.getElementById('prescriptionInput');
+  const prescriptionPreview = document.getElementById('prescriptionPreview');
+  const prescriptionCount = document.getElementById('prescriptionCount');
+  const insuranceInput = document.getElementById('insuranceInput');
+  const insurancePreview = document.getElementById('insurancePreview');
+  const insuranceNumber = document.getElementById('insuranceNumber');
+
+  // ===== RENDER MEDICINES =====
+  function renderMedicines(filter = 'all', search = '') {
+    let filtered = [];
+    
+    if (filter === 'popular') {
+      filtered = medicines.filter(m => m.popular === true);
+    } else if (filter === 'all') {
+      filtered = medicines;
+    }
+
+    if (search.trim()) {
+      const term = search.toLowerCase().trim();
+      filtered = filtered.filter(m => 
+        m.name.toLowerCase().includes(term) || 
+        m.pack.toLowerCase().includes(term)
+      );
+    }
+
+    if (filter === 'specialities') {
+      medGrid.style.display = 'none';
+      specialityGrid.style.display = 'grid';
+      renderSpecialities();
+      return;
+    } else {
+      medGrid.style.display = 'block';
+      specialityGrid.style.display = 'none';
+    }
+
+    if (filtered.length === 0) {
+      medGrid.innerHTML = `<div style="padding:20px;text-align:center;color:#8b8570;">No medicines found.</div>`;
+      return;
+    }
+
+    let html = '';
+    filtered.forEach(med => {
+      const inCart = cart.find(c => c.id === med.id);
+      const qty = inCart ? inCart.qty : 0;
+      const popularBadge = med.popular ? '<span class="badge popular">⭐</span>' : '';
+      const rxBadge = med.rx ? '<span class="badge rx">RX</span>' : '';
+
+      html += `
+        <div class="med-item" data-id="${med.id}">
+          <div class="info">
+            <div class="name">${med.name} ${rxBadge} ${popularBadge}</div>
+            <div class="pack">${med.pack}</div>
+          </div>
+          <div class="actions">
+            <button class="qty-btn" data-action="dec" data-id="${med.id}" data-type="medicine">−</button>
+            <span class="qty" id="qty-${med.id}">${qty}</span>
+            <button class="qty-btn" data-action="inc" data-id="${med.id}" data-type="medicine">+</button>
+            <button class="add-btn ${qty > 0 ? 'in-cart' : ''}" data-id="${med.id}" data-type="medicine">
+              ${qty > 0 ? '✓' : 'Add'}
+            </button>
+          </div>
+        </div>
+      `;
+    });
+
+    medGrid.innerHTML = html;
+    attachItemEvents();
+  }
+
+  function renderSpecialities() {
+    let html = '';
+    const fields = ['Cardiology', 'Neurology', 'Obstetrics', 'Pediatrics'];
+    
+    fields.forEach(field => {
+      const items = specialities.filter(s => s.field === field);
+      items.forEach(spec => {
+        const inCart = cart.find(c => c.id === spec.id);
+        const qty = inCart ? inCart.qty : 0;
+        const color = field === 'Cardiology' ? '#e74c3c' : field === 'Neurology' ? '#3498db' : field === 'Obstetrics' ? '#9b59b6' : '#2ecc71';
+        html += `
+          <div class="speciality-card" style="border-left-color: ${color};">
+            <div class="field-tag">${field}</div>
+            <div class="name">${spec.name}</div>
+            <div class="pack">${spec.pack}</div>
+            <div class="price">💰 ${spec.price}</div>
+            <div class="actions">
+              <button class="qty-btn" data-action="dec" data-id="${spec.id}" data-type="speciality">−</button>
+              <span class="qty" id="qty-${spec.id}">${qty}</span>
+              <button class="qty-btn" data-action="inc" data-id="${spec.id}" data-type="speciality">+</button>
+              <button class="add-btn ${qty > 0 ? 'in-cart' : ''}" data-id="${spec.id}" data-type="speciality">
+                ${qty > 0 ? '✓' : 'Add'}
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    });
+
+    specialityGrid.innerHTML = html;
+    attachItemEvents();
+  }
+
+  function attachItemEvents() {
+    document.querySelectorAll('.qty-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const id = parseInt(this.dataset.id);
+        const action = this.dataset.action;
+        const type = this.dataset.type;
+        updateCart(id, action, type);
+      });
+    });
+
+    document.querySelectorAll('.add-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const id = parseInt(this.dataset.id);
+        const type = this.dataset.type;
+        const item = type === 'speciality' ? 
+          specialities.find(s => s.id === id) : 
+          medicines.find(m => m.id === id);
+        if (!item) return;
+        const existing = cart.find(c => c.id === id);
+        if (existing) {
+          cart = cart.filter(c => c.id !== id);
+        } else {
+          cart.push({ ...item, qty: 1, isSpeciality: type === 'speciality' });
+        }
+        updateUI();
+      });
+    });
+  }
+
+  // ===== CART FUNCTIONS =====
+  function updateCart(id, action, type = 'medicine') {
+    const item = cart.find(c => c.id === id);
+    if (!item) {
+      const source = type === 'speciality' ? specialities : medicines;
+      const newItem = source.find(s => s.id === id);
+      if (newItem) {
+        cart.push({ ...newItem, qty: 1, isSpeciality: type === 'speciality' });
+      }
+    } else {
+      if (action === 'inc') {
+        item.qty += 1;
+      } else if (action === 'dec') {
+        item.qty -= 1;
+        if (item.qty <= 0) {
+          cart = cart.filter(c => c.id !== id);
+        }
+      }
+    }
+    updateUI();
+  }
+
+  function updateUI() {
+    const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+    cartBadge.textContent = totalItems;
+    if (heroCartCount) heroCartCount.textContent = totalItems;
+
+    const prescCount = prescriptionFiles.length;
+    if (heroPrescCount) heroPrescCount.textContent = prescCount;
+    if (prescriptionCount) prescriptionCount.textContent = prescCount;
+
+    const insCount = insuranceFile ? 1 : 0;
+    if (heroInsCount) heroInsCount.textContent = insCount;
+
+    document.querySelectorAll('.qty').forEach(el => {
+      const id = parseInt(el.id.replace('qty-', ''));
+      const item = cart.find(c => c.id === id);
+      el.textContent = item ? item.qty : 0;
+    });
+
+    document.querySelectorAll('.add-btn').forEach(btn => {
+      const id = parseInt(btn.dataset.id);
+      const item = cart.find(c => c.id === id);
+      if (item && item.qty > 0) {
+        btn.textContent = '✓';
+        btn.classList.add('in-cart');
+      } else {
+        btn.textContent = 'Add';
+        btn.classList.remove('in-cart');
+      }
+    });
+
+    renderCartSidebar();
+    localStorage.setItem('bonekaCart', JSON.stringify(cart));
+  }
+
+  function renderCartSidebar() {
+    if (cart.length === 0) {
+      cartItemsList.innerHTML = `
+        <div class="empty-cart-msg">
+          <span class="icon">🛒</span>
+          Your cart is empty.<br>
+          <span style="font-size:.75rem;">Add medicines below</span>
+        </div>
+      `;
+      cartSubtotal.textContent = '0 RWF';
+      cartTotal.textContent = '2,000 RWF';
+      return;
+    }
+
+    let html = '';
+    let subtotal = 0;
+
+    cart.forEach(item => {
+      let price = 0;
+      if (item.price) {
+        price = parseInt(item.price.replace(/[^0-9]/g, ''));
+      }
+      const subtotalItem = price * item.qty;
+      subtotal += subtotalItem;
+      const priceDisplay = item.price ? `${price.toLocaleString()} RWF` : '—';
+
+      html += `
+        <div class="cart-item-sidebar">
+          <div class="info">
+            <div class="name">${item.name} ${item.rx ? '🔴' : ''}</div>
+            <div class="pack">${item.pack}</div>
+          </div>
+          <div class="qty-price">
+            <span class="qty">${item.qty}</span>
+            <span class="price">${priceDisplay}</span>
+            <button class="remove-btn" data-id="${item.id}">✕</button>
+          </div>
+        </div>
+      `;
+    });
+
+    cartItemsList.innerHTML = html;
+
+    cartItemsList.querySelectorAll('.remove-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const id = parseInt(this.dataset.id);
+        cart = cart.filter(c => c.id !== id);
+        updateUI();
+      });
+    });
+
+    const delivery = 2000;
+    const total = subtotal + delivery;
+    cartSubtotal.textContent = subtotal > 0 ? `${subtotal.toLocaleString()} RWF` : '0 RWF';
+    cartTotal.textContent = subtotal > 0 ? `${total.toLocaleString()} RWF` : '2,000 RWF';
+  }
+
+  // ===== PRESCRIPTION UPLOAD =====
+  prescriptionInput.addEventListener('change', function(e) {
+    const files = Array.from(this.files);
+    prescriptionFiles = prescriptionFiles.concat(files);
+    renderPrescriptionPreviews();
+    updateUI();
+    this.value = '';
+  });
+
+  document.getElementById('prescriptionDrop').addEventListener('click', () => {
+    prescriptionInput.click();
+  });
+
+  function renderPrescriptionPreviews() {
+    let html = '';
+    prescriptionFiles.forEach((file, index) => {
+      if (file.type.startsWith('image/')) {
+        const url = URL.createObjectURL(file);
+        html += `
+          <div class="preview-item">
+            <img src="${url}" alt="Prescription ${index+1}">
+            <button class="remove" data-index="${index}">✕</button>
+          </div>
+        `;
+      } else {
+        html += `
+          <div class="preview-item" style="display:flex;align-items:center;justify-content:center;background:var(--paper-dim);font-size:.6rem;text-align:center;padding:4px;">
+            📄 ${file.name.slice(0,8)}...
+            <button class="remove" data-index="${index}">✕</button>
+          </div>
+        `;
+      }
+    });
+    prescriptionPreview.innerHTML = html;
+    updateUI();
+
+    prescriptionPreview.querySelectorAll('.remove').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const index = parseInt(this.dataset.index);
+        prescriptionFiles.splice(index, 1);
+        renderPrescriptionPreviews();
+        updateUI();
+      });
+    });
+  }
+
+  // ===== INSURANCE UPLOAD =====
+  insuranceInput.addEventListener('change', function(e) {
+    if (this.files.length > 0) {
+      insuranceFile = this.files[0];
+      renderInsurancePreview();
+      updateUI();
+    }
+    this.value = '';
+  });
+
+  document.getElementById('insuranceDrop').addEventListener('click', () => {
+    insuranceInput.click();
+  });
+
+  function renderInsurancePreview() {
+    if (!insuranceFile) {
+      insurancePreview.innerHTML = '';
+      return;
+    }
+    if (insuranceFile.type.startsWith('image/')) {
+      const url = URL.createObjectURL(insuranceFile);
+      insurancePreview.innerHTML = `
+        <div class="preview-item">
+          <img src="${url}" alt="Insurance Card">
+          <button class="remove" id="removeInsurance">✕</button>
+        </div>
+      `;
+      document.getElementById('removeInsurance')?.addEventListener('click', () => {
+        insuranceFile = null;
+        renderInsurancePreview();
+        updateUI();
+      });
+    }
+  }
+
+  // ===== PRICE TOGGLE =====
+  priceToggle.addEventListener('click', function() {
+    this.classList.toggle('active');
+    showPrice = this.classList.contains('active');
+    document.body.classList.toggle('price-hidden', !showPrice);
+    renderCartSidebar();
+  });
+
+  // ===== TAB SWITCHING =====
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      renderMedicines(this.dataset.tab, searchInput.value);
+    });
+  });
+
+  // ===== SEARCH =====
+  searchInput.addEventListener('input', function() {
+    const activeTab = document.querySelector('.tab-btn.active')?.dataset.tab || 'all';
+    renderMedicines(activeTab, this.value);
+  });
+
+  // ===== CLEAR CART =====
+  clearCartBtn.addEventListener('click', function() {
+    if (cart.length === 0) return;
+    if (confirm('Clear all items from your cart?')) {
+      cart = [];
+      prescriptionFiles = [];
+      insuranceFile = null;
+      insuranceNumber.value = '';
+      renderPrescriptionPreviews();
+      renderInsurancePreview();
+      updateUI();
+    }
+  });
+
+  // ===== SEND TO WHATSAPP =====
+  function sendOrder() {
+    if (cart.length === 0) {
+      alert('Your cart is empty. Please add medicines first.');
+      return;
+    }
+
+    let message = '🛒 *BONEKA PHARMACY - NEW ORDER*\n\n';
+    message += `📍 *Kigali, Rwanda*\n\n`;
+    message += `📦 *Items:*\n`;
+    
+    cart.forEach(item => {
+      const priceText = item.price ? item.price : 'Check with pharmacist';
+      message += `• ${item.name} - ${item.pack} × ${item.qty}`;
+      if (showPrice && item.price) {
+        const priceNum = parseInt(item.price.replace(/[^0-9]/g, ''));
+        message += ` = ${(priceNum * item.qty).toLocaleString()} RWF`;
+      }
+      message += `\n`;
+    });
+
+    if (showPrice) {
+      let total = 0;
+      cart.forEach(item => {
+        if (item.price) {
+          const priceNum = parseInt(item.price.replace(/[^0-9]/g, ''));
+          total += priceNum * item.qty;
+        }
+      });
+      if (total > 0) {
+        message += `\n💰 *Total: ${total.toLocaleString()} RWF*`;
+      }
+    }
+
+    message += `\n\n📋 *Prescription:* ${prescriptionFiles.length} file(s) uploaded`;
+    message += `\n💳 *Insurance:* ${insuranceFile ? 'Card uploaded' : 'Not uploaded'}`;
+    if (insuranceNumber.value.trim()) {
+      message += `\n📋 *Insurance Number:* ${insuranceNumber.value.trim()}`;
+    }
+
+    message += `\n\n📱 *Please confirm availability and final price.*`;
+
+    window.open(`https://wa.me/${PHARMACY_WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank');
+  }
+
+  sendCartBtn.addEventListener('click', sendOrder);
+
+  // ===== CONTACT FORM =====
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('cname').value.trim();
+    const msg = document.getElementById('cmsg').value.trim();
+    const text = (name ? 'Ndi ' + name + '. ' : '') + (msg || 'Ndashaka kubaza ku bijyanye n\'imiti.');
+    window.open(`https://wa.me/${PHARMACY_WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank');
+  });
+
+  // ===== RATE STARS =====
+  const rateStars = document.getElementById('rateStars');
+  const rateMsg = document.getElementById('rateMsg');
+  rateStars.addEventListener('click', (e) => {
+    const rect = rateStars.getBoundingClientRect();
+    const pct = (e.clientX - rect.left) / rect.width;
+    const stars = Math.max(1, Math.ceil(pct * 5));
+    rateMsg.textContent = 'Thank you for your ' + stars + '-star rating!';
+  });
+
+  // ===== MOBILE MENU =====
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // ===== RESTORE CART =====
+  try {
+    const saved = localStorage.getItem('bonekaCart');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        cart = parsed;
+      }
+    }
+  } catch (e) {}
+
+  // ===== INIT =====
+  renderMedicines('all', '');
+  updateUI();
+
+  console.log('🛒 Boneka Pharmacy - Order System Loaded');
+  console.log('📍 Location: Kigali, Rwanda');
+  console.log('📱 WhatsApp:', PHARMACY_WHATSAPP);
+
+})();
+</script>
+
+</body>
+</html>
