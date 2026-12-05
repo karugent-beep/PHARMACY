@@ -167,6 +167,10 @@
     }
     .hero-overlay .btn-primary:hover{background:#b8973a;}
 
+    .unavail{font-size:.72rem;font-weight:600;color:#a33;background:#fdecec;border:1px solid #f0c4c4;border-radius:999px;padding:4px 10px;white-space:nowrap;}
+    .ins-search{width:100%;max-width:460px;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;margin:4px 0 8px;}
+    .ins-result{font-size:.88rem;min-height:22px;margin-bottom:12px;}
+    .ins-chip.hide{display:none;}
     /* ===== BONEKA BRAND BAR ===== */
     .ellio-brand-bar{
       background:var(--primary-blue);
@@ -685,11 +689,12 @@
 <div class="ellio-brand-bar">
   <div class="wrap">
     <div class="logo-text">BONEKA <span>PHARMACY</span></div>
-    <div class="tagline">Votre Vie, Notre Priorité · Your Life. Our Priority</div>
+    <div class="tagline">Ubuzima bwanyu, Intego Yacu · Your Life. Our Priority · Votre Vie, Notre Priorité</div>
     <div class="pharmacist-info">
       <strong>Boneka Digital Demo</strong><br>
-      TEL: 0787 517 121<br>
-      RWA-FDA / DEMO (0000 / 0000)
+      TEL: 0788 772 772<br>
+      RWA-FDA / DEMO (0000 / 0000)<br>
+      🧾 EBM receipt issued for every payment
     </div>
   </div>
 </div>
@@ -729,7 +734,7 @@
     <!-- ===== HERO WITH BANNER IMAGE ===== -->
     <section class="hero">
       <div style="background:linear-gradient(135deg, #1a3a5c 0%, #2a5a7c 100%);padding:0;">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1080' height='320' viewBox='0 0 1080 320'%3E%3Crect width='1080' height='320' fill='%231a3a5c'/%3E%3Crect x='0' y='0' width='1080' height='320' fill='url(%23g)'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23c9a84c' stop-opacity='0.1'/%3E%3Cstop offset='100%25' stop-color='%23c9a84c' stop-opacity='0.05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x='540' y='140' text-anchor='middle' font-family='Fraunces,serif' font-size='52' fill='%23c9a84c' font-weight='700'%3EBONEKA PHARMACY%3C/text%3E%3Ctext x='540' y='185' text-anchor='middle' font-family='IBM Plex Mono,monospace' font-size='18' fill='rgba(255,255,255,0.8)'%3ESHOP ONLINE %26 BUY HERE%3C/text%3E%3Crect x='390' y='210' width='300' height='40' rx='20' fill='%23c9a84c'/%3E%3Ctext x='540' y='236' text-anchor='middle' font-family='IBM Plex Sans,sans-serif' font-size='14' fill='%231a3a5c' font-weight='600'%3E📱 Order via WhatsApp — One Click%3C/text%3E%3C/svg%3E"
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1080' height='320' viewBox='0 0 1080 320'%3E%3Crect width='1080' height='320' fill='%231a3a5c'/%3E%3Crect x='0' y='0' width='1080' height='320' fill='url(%23g)'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23c9a84c' stop-opacity='0.1'/%3E%3Cstop offset='100%25' stop-color='%23c9a84c' stop-opacity='0.05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x='540' y='140' text-anchor='middle' font-family='Fraunces,serif' font-size='52' fill='%23c9a84c' font-weight='700'%3EBONEKA PHARMACY%3C/text%3E%3Ctext x='540' y='185' text-anchor='middle' font-family='IBM Plex Mono,monospace' font-size='18' fill='rgba(255,255,255,0.8)'%3ESHOP ONLINE %26amp; BUY HERE%3C/text%3E%3Crect x='390' y='210' width='300' height='40' rx='20' fill='%23c9a84c'/%3E%3Ctext x='540' y='236' text-anchor='middle' font-family='IBM Plex Sans,sans-serif' font-size='14' fill='%231a3a5c' font-weight='600'%3E📱 Order via WhatsApp — One Click%3C/text%3E%3C/svg%3E"
              alt="Boneka Pharmacy Banner" class="hero-banner-img">
       </div>
       <div class="hero-content">
@@ -939,6 +944,8 @@
       <div class="wrap">
         <div class="eyebrow" style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-blue);">Insurance</div>
         <h2>We work with these insurers</h2>
+        <input type="search" id="insSearch" class="ins-search" placeholder="🔍 Is my insurance accepted? Type its name (e.g. RSSB)" aria-label="Search insurers">
+        <div class="ins-result" id="insResult" role="status"></div>
         <div class="insurance-grid">
           <span class="ins-chip">RSSB</span>
           <span class="ins-chip">MINUBUMWE</span>
@@ -952,6 +959,7 @@
           <span class="ins-chip">ITM</span>
           <span class="ins-chip">ARTISANAL</span>
           <span class="ins-chip">Cash / MoMo</span>
+          <span class="ins-chip">🧾 EBM receipt on every payment</span>
         </div>
       </div>
     </section>
@@ -985,7 +993,7 @@
         </div>
         <div class="delivery-note">
           <div><h3>🚚 Home delivery, Kigali-wide</h3><p>Same-day delivery for confirmed orders.</p></div>
-          <a class="btn btn-whatsapp" href="https://wa.me/250787517121?text=Muraho%2C%20ndashaka%20kubaza%20kuri%20imiti" target="_blank">Contact us</a>
+          <a class="btn btn-whatsapp" href="https://wa.me/250788772772?text=Muraho%2C%20ndashaka%20kubaza%20kuri%20imiti" target="_blank">Contact us</a>
         </div>
       </div>
     </section>
@@ -1021,9 +1029,10 @@
           </form>
         </div>
         <div>
-          <div class="info-card"><div class="label">WhatsApp / Phone</div><div class="value">+250 787 517 121</div></div>
-          <div class="info-card"><div class="label">Email</div><div class="value">boneka.digital@gmail.com</div></div>
+          <div class="info-card"><div class="label">WhatsApp / Phone</div><div class="value">+250 788 772 772</div></div>
+          <div class="info-card"><div class="label">Email</div><div class="value">bonekadigital@gmail.com</div></div>
           <div class="info-card"><div class="label">Website</div><div class="value">https://boneka-pharmacy-demo.vercel.app</div></div>
+          <div class="info-card"><div class="label">Receipts</div><div class="value">An EBM receipt is issued for every payment</div></div>
           <div class="info-card"><div class="label">Hours</div><div class="value">Mon–Sat 9:00 AM – 8:00 PM · Sunday CLOSED</div></div>
         </div>
       </div>
@@ -1038,10 +1047,10 @@
             <div style="font-size:.7rem;opacity:.6;">Kigali, Rwanda</div>
           </div>
           <div>
-            <a href="https://wa.me/250787517121" target="_blank">WhatsApp +250 787 517 121</a> · <a href="mailto:boneka.digital@gmail.com">boneka.digital@gmail.com</a>
+            <a href="https://wa.me/250788772772" target="_blank">WhatsApp +250 788 772 772</a> · <a href="mailto:bonekadigital@gmail.com">bonekadigital@gmail.com</a>
           </div>
         </div>
-        <div class="footer-fine">© 2026 Boneka Pharmacy — Website by Boneka Digital Ltd · boneka-digital.netlify.app</div>
+        <div class="footer-fine">© 2026 Boneka Pharmacy — Website by Boneka Digital Ltd · +250 788 772 772 · An EBM receipt is issued for every payment</div>
       </div>
     </footer>
 
@@ -1069,6 +1078,7 @@
       <div class="row total"><span class="label">Total</span><span class="value" id="cartTotal">2,000 RWF</span></div>
     </div>
 
+    <p style="font-size:.78rem;margin:10px 0 0;opacity:.75;text-align:center;">🧾 An EBM receipt is issued for every payment.</p>
     <div class="cart-actions-sidebar">
       <button class="btn btn-whatsapp" id="sendCartBtnSidebar">📱 Order via WhatsApp</button>
       <button class="btn btn-outline" id="clearCartBtnSidebar">🗑️ Clear Cart</button>
@@ -1080,7 +1090,7 @@
 <!-- ===== END APP LAYOUT ===== -->
 
 <!-- ===== FLOATING WHATSAPP (mobile) ===== -->
-<a class="wa-float" href="https://wa.me/250787517121?text=Muraho%2C%20ndashaka%20kubaza%20kuri%20imiti" target="_blank" aria-label="Chat on WhatsApp">
+<a class="wa-float" href="https://wa.me/250788772772?text=Muraho%2C%20ndashaka%20kubaza%20kuri%20imiti" target="_blank" aria-label="Chat on WhatsApp">
   <svg viewBox="0 0 32 32" fill="white"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.697 4.611 1.902 6.483L4 29l7.712-1.85A11.94 11.94 0 0 0 16 27c6.627 0 12-5.373 12-12S22.628 3 16.001 3zm0 21.6c-1.98 0-3.822-.58-5.37-1.578l-.385-.24-4.573 1.097 1.12-4.46-.253-.398A9.56 9.56 0 0 1 5.4 15c0-5.845 4.756-10.6 10.601-10.6 5.845 0 10.6 4.755 10.6 10.6 0 5.846-4.755 10.6-10.6 10.6zm5.813-7.93c-.319-.16-1.884-.93-2.176-1.037-.292-.107-.505-.16-.717.16-.213.32-.824 1.037-1.01 1.25-.187.213-.373.24-.692.08-.319-.16-1.347-.497-2.567-1.585-.949-.847-1.59-1.893-1.777-2.213-.187-.32-.02-.492.14-.652.144-.144.319-.373.478-.56.16-.187.213-.32.32-.533.107-.213.053-.4-.027-.56-.08-.16-.717-1.73-.983-2.37-.259-.62-.522-.536-.717-.546l-.61-.011c-.213 0-.56.08-.853.4-.293.32-1.117 1.093-1.117 2.663 0 1.57 1.144 3.087 1.304 3.3.16.213 2.253 3.44 5.46 4.826.763.33 1.36.527 1.825.674.767.244 1.465.21 2.017.127.615-.092 1.884-.77 2.15-1.513.267-.744.267-1.38.187-1.514-.08-.133-.293-.213-.612-.373z"/></svg>
 </a>
 
@@ -1093,9 +1103,10 @@
   'use strict';
 
   // ===== MEDICINE DATA =====
+  // Lists are set up for each pharmacy. Add `available: false` to a medicine to mark it unavailable, remove it to show it again.
   const medicines = [
     { id: 1, name: "Paracetamol 500mg", pack: "Strip of 20 tablets", popular: true },
-    { id: 2, name: "Paracetamol 250mg", pack: "Strip of 20 tablets" },
+    { id: 2, name: "Paracetamol 250mg", pack: "Strip of 20 tablets", available: false },
     { id: 3, name: "Ibuprofen 400mg", pack: "Strip of 10 tablets", popular: true },
     { id: 4, name: "Ibuprofen 200mg", pack: "Strip of 10 tablets" },
     { id: 5, name: "Aspirin 300mg", pack: "Strip of 10 tablets" },
@@ -1183,7 +1194,7 @@
   let prescriptionFiles = [];
   let insuranceFile = null;
   let showPrice = false;
-  const PHARMACY_WHATSAPP = '250787517121';
+  const PHARMACY_WHATSAPP = '250788772772';
 
   // ===== DOM REFS =====
   const medGrid = document.getElementById('medGrid');
@@ -1208,6 +1219,21 @@
   const insuranceInput = document.getElementById('insuranceInput');
   const insurancePreview = document.getElementById('insurancePreview');
   const insuranceNumber = document.getElementById('insuranceNumber');
+
+  // ===== INSURANCE SEARCH =====
+  (function(){
+    const box = document.getElementById('insSearch'), out = document.getElementById('insResult');
+    if (!box) return;
+    const chips = Array.from(document.querySelectorAll('#insurance .ins-chip')).filter(c => !/cash|momo|ebm/i.test(c.textContent));
+    box.addEventListener('input', () => {
+      const q = box.value.trim().toLowerCase();
+      let hits = 0;
+      chips.forEach(c => { const m = !q || c.textContent.toLowerCase().includes(q); c.classList.toggle('hide', !m); if (m && q) hits++; });
+      if (!q) out.innerHTML = '';
+      else if (hits) out.innerHTML = '<span style="color:#1d7a46;font-weight:600;">✓ Accepted: ' + chips.filter(c => !c.classList.contains('hide')).map(c => c.textContent.trim()).join(', ') + '</span>';
+      else out.innerHTML = '<span style="color:#a33;">Not on our list yet. <a href="https://wa.me/250788772772?text=' + encodeURIComponent('Hello, do you accept this insurance: ' + box.value.trim() + '?') + '" target="_blank">Ask us on WhatsApp</a>.</span>';
+    });
+  })();
 
   // ===== RENDER MEDICINES =====
   function renderMedicines(filter = 'all', search = '') {
@@ -1255,14 +1281,14 @@
             <div class="name">${med.name} ${rxBadge} ${popularBadge}</div>
             <div class="pack">${med.pack}</div>
           </div>
-          <div class="actions">
+          ${med.available === false ? '<div class="actions"><span class="unavail">Currently unavailable</span></div>' : `<div class="actions">
             <button class="qty-btn" data-action="dec" data-id="${med.id}" data-type="medicine">−</button>
             <span class="qty" id="qty-${med.id}">${qty}</span>
             <button class="qty-btn" data-action="inc" data-id="${med.id}" data-type="medicine">+</button>
             <button class="add-btn ${qty > 0 ? 'in-cart' : ''}" data-id="${med.id}" data-type="medicine">
               ${qty > 0 ? '✓' : 'Add'}
             </button>
-          </div>
+          </div>`}
         </div>
       `;
     });
@@ -1287,14 +1313,14 @@
             <div class="name">${spec.name}</div>
             <div class="pack">${spec.pack}</div>
             <div class="price">💰 ${spec.price}</div>
-            <div class="actions">
+            ${spec.available === false ? '<div class="actions"><span class="unavail">Currently unavailable</span></div>' : `<div class="actions">
               <button class="qty-btn" data-action="dec" data-id="${spec.id}" data-type="speciality">−</button>
               <span class="qty" id="qty-${spec.id}">${qty}</span>
               <button class="qty-btn" data-action="inc" data-id="${spec.id}" data-type="speciality">+</button>
               <button class="add-btn ${qty > 0 ? 'in-cart' : ''}" data-id="${spec.id}" data-type="speciality">
                 ${qty > 0 ? '✓' : 'Add'}
               </button>
-            </div>
+            </div>`}
           </div>
         `;
       });
@@ -1606,6 +1632,7 @@
     }
 
     message += `\n\n📱 *Please confirm availability and final price.*`;
+    message += `\n🧾 *An EBM receipt will be issued on payment.*`;
 
     window.open(`https://wa.me/${PHARMACY_WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank');
   }
